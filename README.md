@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TypeRacer Challenge
 
-## Getting Started
+Multiplayer typing race - see who types fastest! (README written with AI help)
 
-First, run the development server:
+## What is this?
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+A simple typing game where you compete with other people in real-time. Everyone gets the same sentence and tries to type it as fast as possible. You can see what others are typing live.
+
+## How to use it
+
+1. Get Supabase keys and put them in `.env.local`
+2. Run `npm install` then `npm run dev`
+3. Open multiple browser tabs to test multiplayer
+4. Start typing and watch the magic happen!
+
+## Features
+
+- Real-time multiplayer (open more tabs = more players)
+- Live stats: WPM and accuracy
+- Player statistics persistence (saves your best scores!)
+- 30-second rounds that change automatically
+- See other players typing character by character
+- Works on phone too
+
+## The sentences
+
+They rotate every 30 seconds automatically.
+
+## How it works
+
+Pretty simple:
+
+- Uses Supabase Realtime for the multiplayer stuff
+- Everyone sees the same sentence at the same time
+- Your typing gets broadcast to other players live
+- Math.floor(Date.now() / 30000) keeps everyone synced
+
+## Files
+
+```
+src/
+├── app/page.tsx              # Just imports the main component
+├── components/TypingRaceClient.tsx  # All the UI stuff
+├── hooks/useTypingRace.ts    # Main game logic
+├── lib/metrics.ts            # Calculate WPM and accuracy
+├── data/sentences.ts         # The 8 sentences
+└── types.ts                  # TypeScript types
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Who did what
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Me:**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- All the UI design and layout
+- WPM and accuracy calculation functions
+- TypeScript types and interfaces
+- Project structure and organization
+- Testing everything works
 
-## Learn More
+**AI:**
 
-To learn more about Next.js, take a look at the following resources:
+- Supabase Realtime integration
+- Real-time sync logic
+- Player statistics persistence (database)
+- Text color-coding (green/red characters)
+- Round timing system
+- Error handling
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Development time
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Setup & planning:** 30 min
+- **Core typing logic:** 45 min
+- **Supabase integration:** 1 hour
+- **Player stats persistence:** 45 min
+- **UI polish:** 30 min
+- **Documentation:** 15 min
 
-## Deploy on Vercel
+**Total: ~3.5 hours**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Uses Supabase for multiplayer AND player stats storage
+- Built for a coding challenge
+- Kept it simple on purpose
+- Actually pretty fun to use!
+- See STATS_SETUP.md for database setup instructions
